@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangoess | Farm-Fresh & Sustainable Agriculture Supplies</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        mango: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        agri: {
+                            50: '#f2f9f5',
+                            100: '#e0f2e6',
+                            200: '#c2e5cf',
+                            500: '#228b49',
+                            600: '#166e38',
+                            700: '#13572e',
+                            800: '#114627',
+                            900: '#0d3820',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f4f6f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-toast {
+            animation: fadeSlideUp 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAF8] text-slate-800 antialiased selection:bg-agri-200 selection:text-agri-900">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-agri-900 text-agri-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span>🌾 Free Pan-India Farm Delivery on orders above <strong class="text-mango-400">₹999</strong></span>
+            <span class="hidden sm:inline text-agri-500">|</span>
+            <span>Use code <span class="bg-agri-800 text-mango-400 px-2 py-0.5 rounded font-mono font-semibold border border-agri-700">MANGO10</span> for 10% OFF</span>
+        </div>
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Row: Brand, Search, Share, Cart -->
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-agri-600 to-agri-800 flex items-center justify-center shadow-md shadow-agri-600/20 group-hover:scale-105 transition-transform">
+                        <!-- Custom Mango + Leaf SVG Emblem -->
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Leaf -->
+                            <path d="M18 9C18 5 22 3 27 4C26 9 23 11 18 9Z" fill="#4ADE80"/>
+                            <path d="M18 9V5" stroke="#14532D" stroke-width="1.8" stroke-linecap="round"/>
+                            <!-- Mango Fruit Body -->
+                            <path d="M18.5 9.5C13.5 9.5 9.5 13.5 9.5 19.5C9.5 25.5 14.5 30.5 20.5 30.5C24.5 30.5 27.5 28 27.5 25C27.5 22.8 25.5 21.5 25 18.5C24.5 14.5 23 9.5 18.5 9.5Z" fill="url(#mangoGrad)"/>
+                            <defs>
+                                <linearGradient id="mangoGrad" x1="10" y1="10" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FBBF24"/>
+                                    <stop offset="1" stop-color="#EA580C"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-agri-900 block leading-none">Mangoess</span>
+                        <span class="text-[11px] font-medium text-agri-600 tracking-wider uppercase block mt-0.5">Agri Inputs</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-xl relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="desktop-search" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="Search seeds, vermicompost, drip kits, neem oil..." 
+                        class="w-full pl-11 pr-10 py-2.5 bg-slate-100/90 border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-agri-500 focus:ring-2 focus:ring-agri-500/20 transition-all"
+                    >
+                    <button id="clear-search-desktop" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- Right Actions: Share Store & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Share Store Button -->
+                    <button 
+                        onclick="openShareModal()" 
+                        class="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-2xl bg-mango-50 hover:bg-mango-100 text-mango-700 border border-mango-200/80 font-semibold text-xs sm:text-sm transition-all active:scale-95"
+                        title="Share Store Link"
+                    >
+                        <svg class="w-4 h-4 text-mango-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <span>Share Store</span>
+                    </button>
+
+                    <!-- Cart Drawer Toggle -->
+                    <button 
+                        onclick="toggleCart(true)" 
+                        class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-agri-700 hover:bg-agri-800 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-agri-700/20 transition-all active:scale-95"
+                        aria-label="Open Shopping Cart"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-mango-400 text-agri-950">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Input -->
+            <div class="md:hidden pb-3">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="mobile-search" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="Search seeds, fertilizers, tools..." 
+                        class="w-full pl-10 pr-9 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-agri-500"
+                    >
+                    <button id="clear-search-mobile" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills Bar -->
+            <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2.5 border-t border-slate-100" aria-label="Product Categories">
+                <button onclick="setCategory('All')" data-cat="All" class="cat-pill active shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-agri-700 text-white shadow-sm">
+                    All Products
+                </button>
+                <button onclick="setCategory('Seeds & Saplings')" data-cat="Seeds & Saplings" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-600 hover:bg-agri-50 hover:text-agri-800">
+                    🌱 Seeds & Saplings
+                </button>
+                <button onclick="setCategory('Fertilizers & Soil')" data-cat="Fertilizers & Soil" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-600 hover:bg-agri-50 hover:text-agri-800">
+                    🌿 Fertilizers & Soil
+                </button>
+                <button onclick="setCategory('Tools & Equipment')" data-cat="Tools & Equipment" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-600 hover:bg-agri-50 hover:text-agri-800">
+                    🛠️ Tools & Equipment
+                </button>
+                <button onclick="setCategory('Irrigation')" data-cat="Irrigation" class="cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-600 hover:bg-agri-50 hover:text-agri-800">
+                    💧 Irrigation
+                </button>
+                <a href="#about" class="shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-600 hover:bg-agri-50 hover:text-agri-800">
+                    📖 About Us
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-agri-900 via-agri-800 to-agri-700 text-white">
+            <!-- Decorative organic SVG background shapes -->
+            <div class="absolute inset-0 opacity-15 pointer-events-none">
+                <svg class="w-full h-full" viewBox="0 0 1200 500" fill="none" preserveAspectRatio="xMidYMid slice">
+                    <circle cx="1050" cy="80" r="240" fill="#FBBF24"/>
+                    <circle cx="150" cy="440" r="200" fill="#4ADE80"/>
+                    <path d="M0 380 Q 300 300 600 380 T 1200 360 L 1200 500 L 0 500 Z" fill="#064E3B"/>
+                </svg>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-mango-300 text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-mango-400 animate-pulse"></span>
+                            Direct Farmer-to-Farm Online Store
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+                            Mangoess — <span class="text-mango-400">Farm-Fresh</span> & Sustainable Agriculture Supplies
+                        </h1>
+
+                        <p class="text-agri-100 text-base sm:text-lg max-w-2xl leading-relaxed">
+                            High-germination heirloom seeds, 100% organic bio-fertilizers, water-saving drip irrigation kits, and durable farming tools—delivered straight to your farm or home garden at honest, wholesale-direct prices.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+                            <a href="#catalog" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-mango-500 hover:bg-mango-400 text-agri-950 font-bold text-sm sm:text-base shadow-lg shadow-mango-500/25 transition-all active:scale-95">
+                                <span>Shop Agri Supplies</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                            <button onclick="openShareModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm sm:text-base backdrop-blur-sm transition-all active:scale-95">
+                                <svg class="w-5 h-5 text-mango-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                                <span>Share Store Link</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/15 text-xs sm:text-sm">
+                            <div class="flex items-center gap-2.5 text-agri-50">
+                                <div class="w-8 h-8 rounded-xl bg-agri-600/80 flex items-center justify-center shrink-0 text-mango-300">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <span class="font-medium">100% Certified Agri-Inputs</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-agri-50">
+                                <div class="w-8 h-8 rounded-xl bg-agri-600/80 flex items-center justify-center shrink-0 text-mango-300">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <span class="font-medium">Direct-from-Source Pricing</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-agri-50">
+                                <div class="w-8 h-8 rounded-xl bg-agri-600/80 flex items-center justify-center shrink-0 text-mango-300">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                                </div>
+                                <span class="font-medium">Pan-India Farm Delivery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Illustration Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-mango-300">Seasonal Harvest Bundle</span>
+                                <span class="px-2.5 py-1 rounded-full bg-mango-500 text-agri-950 text-xs font-extrabold">Save 22%</span>
+                            </div>
+                            <!-- Rich Custom Farm Harvest SVG Illustration -->
+                            <div class="bg-gradient-to-b from-agri-100 to-mango-50 rounded-2xl p-5 flex items-center justify-center mb-5">
+                                <svg class="w-full max-w-[260px] h-40" viewBox="0 0 280 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Sun -->
+                                    <circle cx="230" cy="36" r="22" fill="#FBBF24" fill-opacity="0.85"/>
+                                    <!-- Hills -->
+                                    <path d="M0 135 Q 70 95 150 130 T 280 120 L 280 170 L 0 170 Z" fill="#166E38"/>
+                                    <path d="M0 148 Q 110 115 280 145 L 280 170 L 0 170 Z" fill="#114627"/>
+                                    <!-- Seed Sack -->
+                                    <rect x="42" y="72" width="64" height="72" rx="14" fill="#D97706"/>
+                                    <path d="M48 72 L42 56 L62 64 L74 54 L86 64 L106 56 L100 72 Z" fill="#B45309"/>
+                                    <circle cx="74" cy="108" r="14" fill="#FEF3C7"/>
+                                    <path d="M74 115 C74 106 81 101 81 101 C81 101 74 102 74 115 Z" fill="#166E38"/>
+                                    <path d="M74 115 C74 108 67 104 67 104 C67 104 74 105 74 115 Z" fill="#228B49"/>
+                                    <!-- Sprout & Watering Drops -->
+                                    <path d="M168 138 V 95" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M168 110 C168 95 188 90 194 94 C192 108 178 114 168 110 Z" fill="#22C55E"/>
+                                    <path d="M168 102 C168 88 148 83 142 87 C144 100 158 106 168 102 Z" fill="#16A34A"/>
+                                    <!-- Drip line -->
+                                    <path d="M135 65 Q 168 55 205 68" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+                                    <path d="M168 72 C168 72 163 80 168 83 C173 80 168 72 168 72 Z" fill="#38BDF8"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-white">Kitchen & Farm Starter</h3>
+                                    <p class="text-xs text-agri-100">Seeds + Vermicompost + Neem Spray</p>
+                                </div>
+                                <button onclick="quickAddBundle()" class="px-4 py-2.5 rounded-xl bg-white text-agri-900 hover:bg-mango-300 font-bold text-xs sm:text-sm transition-colors shrink-0">
+                                    + Add Combo (₹549)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dedicated Share & Quick Copy Bar -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200/90 p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center md:text-left">
+                    <div class="w-10 h-10 rounded-xl bg-mango-100 text-mango-700 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-sm sm:text-base text-slate-900">Share Mangoess Store with Farmers & Gardeners</h2>
+                        <p class="text-xs text-slate-500">Send our live product catalog on WhatsApp or copy the direct store link in one tap.</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
+                    <button onclick="copyStoreLink()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span>Copy Link</span>
+                    </button>
+                    <button onclick="shareWhatsAppCatalog()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>WhatsApp Catalog</span>
+                    </button>
+                    <button onclick="openShareModal()" class="inline-flex items-center justify-center px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition-colors">
+                        More Options
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left accent panel -->
+                    <div class="lg:col-span-4 bg-gradient-to-br from-agri-800 via-agri-700 to-agri-900 p-8 sm:p-10 flex flex-col justify-center text-white relative overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-mango-400/20 blur-2xl"></div>
+                        <div class="absolute -left-6 bottom-0 w-32 h-32 rounded-full bg-agri-500/30 blur-xl"></div>
+                        <div class="relative z-10">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-mango-300 text-xs font-bold uppercase tracking-wider mb-4">Our Story</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight mb-3">
+                                Mangoess – Grow Better.<br/>Harvest Smarter.
+                            </h2>
+                            <p class="text-agri-100 text-sm leading-relaxed">
+                                Founded by <strong class="text-white">Shashwat Singh</strong>, a B.Sc. Agriculture student and aspiring agripreneur.
+                            </p>
+                            <div class="mt-6 flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-mango-400/20 border border-mango-400/30 flex items-center justify-center text-2xl">
+                                    🌱
+                                </div>
+                                <div>
+                                    <div class="font-bold text-white text-sm">Shashwat Singh</div>
+                                    <div class="text-xs text-agri-200">Founder · B.Sc. Agriculture</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right content -->
+                    <div class="lg:col-span-8 p-8 sm:p-10 lg:p-12 space-y-5">
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Mangoess is an agriculture-focused online marketplace founded by <strong class="text-agri-800">Shashwat Singh</strong>, a B.Sc. Agriculture student and aspiring agripreneur, with a vision to make quality agricultural products more accessible, affordable and convenient for farmers, gardeners and agriculture enthusiasts.
+                        </p>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Driven by a strong interest in plant pathology, sustainable farming, agricultural innovation and agribusiness, Shashwat aims to bridge the gap between agricultural knowledge, useful farming products and modern digital commerce.
+                        </p>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Inspired by practical exposure to agricultural fieldwork, crop protection, biological control methods and sustainable farming practices, Mangoess aspires to bring together seeds, organic fertilizers, biofertilizers, biopesticides, gardening essentials and modern farming tools under one digital roof.
+                        </p>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Our mission is to empower growers with better choices, encourage responsible agricultural practices and make the journey from cultivation to harvest smarter and simpler.
+                        </p>
+                        <div class="pt-2 border-t border-slate-100">
+                            <p class="text-agri-800 font-semibold text-sm sm:text-base italic leading-relaxed">
+                                “At Mangoess, we believe agriculture is not just a profession; it is the foundation of our future. We are building more than an online store — we are building a growing community driven by innovation, sustainability and a passion for agriculture.”
+                            </p>
+                        </div>
+
+                        <!-- Mission highlights -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-agri-50 border border-agri-100">
+                                <span class="text-xl">🌿</span>
+                                <div>
+                                    <div class="font-bold text-agri-900 text-xs uppercase tracking-wide">Sustainable</div>
+                                    <div class="text-xs text-slate-600 mt-0.5">Organic & bio-based solutions</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-mango-50 border border-mango-100">
+                                <span class="text-xl">🔬</span>
+                                <div>
+                                    <div class="font-bold text-mango-800 text-xs uppercase tracking-wide">Science-Backed</div>
+                                    <div class="text-xs text-slate-600 mt-0.5">Plant pathology & field knowledge</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <span class="text-xl">🤝</span>
+                                <div>
+                                    <div class="font-bold text-slate-800 text-xs uppercase tracking-wide">Community</div>
+                                    <div class="text-xs text-slate-600 mt-0.5">Farmers, gardeners & agripreneurs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <!-- Section Header & Sort Controls -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-agri-600">Direct Farm Store</span>
+                    <h2 id="catalog-heading" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">All Agriculture Products</h2>
+                    <p id="product-count-label" class="text-sm text-slate-500 mt-1">Showing 8 quality-tested agricultural supplies</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <label for="sort-select" class="text-xs sm:text-sm font-medium text-slate-600 shrink-0">Sort by:</label>
+                    <select id="sort-select" onchange="handleSort(this.value)" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-agri-500">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Responsive Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products injected dynamically by JS -->
+            </div>
+
+            <!-- Empty State when search/filter finds nothing -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200/80">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-agri-50 text-agri-600 flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900">No matching agriculture products found</h3>
+                <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try searching with a different keyword or reset your category filters to browse all Mangoess supplies.</p>
+                <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-agri-700 hover:bg-agri-800 text-white font-semibold text-sm transition-colors">
+                    Show All Products
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-agri-950 text-agri-200 border-t border-agri-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Brand Col -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-agri-700 flex items-center justify-center">
+                            <span class="text-mango-400 font-display font-extrabold text-lg">M</span>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">Mangoess</span>
+                    </div>
+                    <p class="text-sm text-agri-300 leading-relaxed">
+                        Founded by Shashwat Singh. Making quality agricultural products accessible, affordable and convenient for farmers, gardeners and agri-enthusiasts.
+                    </p>
+                    <a href="#about" class="inline-block text-xs font-semibold text-mango-300 hover:text-mango-200 transition-colors">Read our full story →</a>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button onclick="openShareModal()" class="px-3.5 py-2 rounded-xl bg-agri-800 hover:bg-agri-700 text-white text-xs font-semibold transition-colors">
+                            Share Storefront
+                        </button>
+                        <button onclick="openHostModal()" class="px-3.5 py-2 rounded-xl bg-mango-500/20 hover:bg-mango-500/30 text-mango-300 border border-mango-500/30 text-xs font-semibold transition-colors">
+                            Host for ₹0 Guide
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Categories</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#catalog" onclick="setCategory('Seeds & Saplings')" class="hover:text-mango-400 transition-colors">Seeds & Saplings</a></li>
+                        <li><a href="#catalog" onclick="setCategory('Fertilizers & Soil')" class="hover:text-mango-400 transition-colors">Fertilizers & Soil</a></li>
+                        <li><a href="#catalog" onclick="setCategory('Tools & Equipment')" class="hover:text-mango-400 transition-colors">Tools & Equipment</a></li>
+                        <li><a href="#catalog" onclick="setCategory('Irrigation')" class="hover:text-mango-400 transition-colors">Drip & Micro Irrigation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Support -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Farmer Support</h4>
+                    <ul class="space-y-2.5 text-sm text-agri-300">
+                        <li class="flex items-center gap-2">
+                            <span>📞</span>
+                            <span>Kisan Helpline: +91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span>✉️</span>
+                            <span>support@mangoess.in</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span>🚚</span>
+                            <span>Free Shipping above ₹999</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span>💳</span>
+                            <span>UPI, Cards & Cash on Delivery</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Zero-Cost Architecture Note -->
+                <div class="bg-agri-900/80 rounded-2xl p-5 border border-agri-800">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-mango-500/20 text-mango-300 text-xs font-bold mb-2">Zero-Cost Ready</span>
+                    <h4 class="font-display font-bold text-white text-base mb-1.5">Deploy This Store for ₹0</h4>
+                    <p class="text-xs text-agri-300 leading-relaxed mb-3">
+                        Built as a lightweight, ultra-fast single-file storefront with zero server fees or monthly subscriptions.
+                    </p>
+                    <button onclick="openHostModal()" class="w-full py-2 px-3 rounded-xl bg-mango-500 hover:bg-mango-400 text-agri-950 font-bold text-xs transition-colors">
+                        How to Host This Store for ₹0 →
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-agri-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-agri-400">
+                <p>© 2026 Mangoess Agriculture Supplies. All rights reserved.</p>
+                <p>Built for low-bandwidth rural & mobile networks across India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- SLIDE-OUT SHOPPING CART DRAWER             -->
+    <!-- ========================================== -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-agri-50/60">
+            <div class="flex items-center gap-2.5">
+                <h2 class="font-display font-extrabold text-lg text-slate-900">Your Farm Cart</h2>
+                <span id="drawer-cart-count" class="px-2.5 py-0.5 rounded-full bg-agri-700 text-white text-xs font-bold">0 items</span>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 transition-colors" aria-label="Close Cart">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="px-6 py-3 bg-mango-50/80 border-b border-mango-100">
+            <p id="free-shipping-msg" class="text-xs font-semibold text-mango-800 mb-1.5">Add ₹999 more for FREE Pan-India Delivery!</p>
+            <div class="w-full h-2 bg-mango-200/70 rounded-full overflow-hidden">
+                <div id="free-shipping-bar" class="h-full bg-agri-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items injected here -->
+        </div>
+
+        <!-- Cart Footer / Summary -->
+        <div id="cart-footer" class="border-t border-slate-200 p-6 bg-slate-50 space-y-4 hidden">
+            <!-- Promo Code Input -->
+            <div>
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="promo-input" 
+                        placeholder="Promo code (try MANGO10)" 
+                        class="flex-1 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm uppercase font-mono focus:outline-none focus:border-agri-500"
+                    >
+                    <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs sm:text-sm transition-colors">
+                        Apply
+                    </button>
+                </div>
+                <p id="promo-status" class="text-xs mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Totals -->
+            <div class="space-y-1.5 text-sm border-t border-slate-200 pt-3">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold text-slate-900">₹0</span>
+                </div>
+                <div id="discount-row" class="hidden flex justify-between text-agri-600 font-medium">
+                    <span>Discount (<span id="applied-code-label">MANGO10</span>)</span>
+                    <span id="cart-discount">-₹0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Delivery Charges</span>
+                    <span id="cart-shipping" class="font-semibold text-slate-900">₹79</span>
+                </div>
+                <div class="flex justify-between text-base font-display font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>Total Payable</span>
+                    <span id="cart-total" class="text-agri-700">₹0</span>
+                </div>
+            </div>
+
+            <!-- Proceed to Checkout Button -->
+            <button onclick="openCheckoutModal()" class="w-full py-3.5 px-5 rounded-2xl bg-agri-700 hover:bg-agri-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-agri-700/20 flex items-center justify-center gap-2 transition-all active:scale-98">
+                <span>Proceed to Checkout</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- QUICK VIEW / PRODUCT DETAILS MODAL         -->
+    <!-- ========================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div id="product-modal-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CHECKOUT & ORDER RECEIPT MODAL             -->
+    <!-- ========================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <!-- Checkout Form View -->
+            <div id="checkout-form-view" class="p-6 sm:p-8">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-agri-600">Fast & Secure</span>
+                        <h3 class="font-display font-extrabold text-xl text-slate-900">Complete Your Order</h3>
+                    </div>
+                    <button onclick="closeCheckoutModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <form id="checkout-form" onsubmit="submitOrder(event)" class="mt-5 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name / Farmer Name *</label>
+                        <input type="text" id="cust-name" required placeholder="e.g., Ramesh Kumar" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-agri-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mobile Number (WhatsApp) *</label>
+                            <input type="tel" id="cust-phone" required pattern="[0-9+\s-]{10,15}" placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-agri-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">PIN Code *</label>
+                            <input type="text" id="cust-pin" required pattern="[0-9]{6}" maxlength="6" placeholder="411001" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-agri-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Farm / Village / Delivery Address *</label>
+                        <textarea id="cust-address" required rows="2" placeholder="Plot/Survey No., Village/Street, Taluka, District, State" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-agri-500"></textarea>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Payment Method *</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="UPI (GPay / PhonePe / Paytm)" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-agri-600 peer-checked:bg-agri-50 text-center transition-all">
+                                    <span class="block text-lg mb-0.5">📱</span>
+                                    <span class="text-xs font-bold text-slate-800 block">UPI</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="Cash on Delivery (COD)" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-agri-600 peer-checked:bg-agri-50 text-center transition-all">
+                                    <span class="block text-lg mb-0.5">💵</span>
+                                    <span class="text-xs font-bold text-slate-800 block">Cash on Delivery</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="Debit / Credit Card" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-agri-600 peer-checked:bg-agri-50 text-center transition-all">
+                                    <span class="block text-lg mb-0.5">💳</span>
+                                    <span class="text-xs font-bold text-slate-800 block">Card</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Order Amount Box -->
+                    <div class="p-4 rounded-2xl bg-agri-50 border border-agri-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-agri-700 font-medium block">Final Payable Amount</span>
+                            <span id="checkout-item-summary" class="text-xs text-slate-500">0 items</span>
+                        </div>
+                        <span id="checkout-final-amount" class="font-display font-extrabold text-xl text-agri-800">₹0</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-agri-700 hover:bg-agri-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-agri-700/25 transition-all">
+                        Confirm & Place Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Receipt View (Shown after placing order) -->
+            <div id="order-receipt-view" class="hidden p-6 sm:p-8 text-center">
+                <div class="w-16 h-16 mx-auto rounded-full bg-agri-100 text-agri-600 flex items-center justify-center mb-4">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-mango-100 text-mango-800 font-mono font-bold text-xs mb-2" id="receipt-order-id">ORDER #MNG-84920</span>
+                <h3 class="font-display font-extrabold text-2xl text-slate-900">Order Confirmed!</h3>
+                <p class="text-sm text-slate-600 mt-1">Thank you for choosing <strong class="text-agri-700">Mangoess</strong>. Your agriculture supplies are being packed for dispatch.</p>
+
+                <div id="receipt-details" class="mt-5 text-left bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2 text-xs sm:text-sm">
+                    <!-- Receipt details populated dynamically -->
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                    <button onclick="sendOrderToWhatsApp()" class="flex-1 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Send Receipt on WhatsApp</span>
+                    </button>
+                    <button onclick="closeCheckoutModal()" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SHARE STORE & PRODUCTS MODAL               -->
+    <!-- ========================================== -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-mango-100 text-mango-700 flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                    </span>
+                    <h3 id="share-modal-title" class="font-display font-extrabold text-lg text-slate-900">Share Mangoess Store</h3>
+                </div>
+                <button onclick="closeShareModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <p id="share-modal-desc" class="text-xs sm:text-sm text-slate-600 mt-3">
+                Share this direct link with fellow farmers, FPO groups, or garden enthusiasts so they can order online.
+            </p>
+
+            <!-- Copyable URL Box -->
+            <div class="mt-4">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Shareable Link</label>
+                <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                    <input type="text" id="share-url-input" readonly class="flex-1 bg-transparent px-2.5 py-1.5 text-xs font-mono text-slate-700 focus:outline-none">
+                    <button onclick="copyFromModalInput()" class="px-3.5 py-2 rounded-lg bg-agri-700 hover:bg-agri-800 text-white font-bold text-xs shrink-0 transition-colors">
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Social & Direct Share Grid -->
+            <div class="grid grid-cols-3 gap-2.5 mt-5">
+                <button onclick="shareSocial('whatsapp')" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] font-bold text-xs transition-colors">
+                    <span class="text-xl">💬</span>
+                    <span>WhatsApp</span>
+                </button>
+                <button onclick="shareSocial('x')" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition-colors">
+                    <span class="text-xl">𝕏</span>
+                    <span>Post on X</span>
+                </button>
+                <button onclick="shareSocial('facebook')" class="flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs transition-colors">
+                    <span class="text-xl">📘</span>
+                    <span>Facebook</span>
+                </button>
+            </div>
+
+            <!-- Pre-filled WhatsApp Catalog Message Preview -->
+            <div class="mt-5 pt-4 border-t border-slate-100">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">WhatsApp Catalog Message</span>
+                    <button onclick="copyWhatsAppCatalogText()" class="text-xs font-bold text-agri-700 hover:underline">Copy Text</button>
+                </div>
+                <textarea id="whatsapp-catalog-preview" rows="3" readonly class="w-full p-3 rounded-xl bg-agri-50/70 border border-agri-100 text-xs text-slate-700 focus:outline-none"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HOW TO HOST FOR ₹0 GUIDE MODAL             -->
+    <!-- ========================================== -->
+    <div id="host-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-agri-100 text-agri-800 text-xs font-bold">₹0 Budget Guide</span>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900 mt-1">How to Host Mangoess Store for ₹0</h3>
+                </div>
+                <button onclick="closeHostModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-4 text-sm text-slate-600">
+                <p>
+                    Your entire <strong class="text-slate-900">Mangoess</strong> storefront is engineered as a self-contained single HTML file—meaning you pay <strong class="text-agri-700">₹0/month</strong> in hosting or Shopify-style platform fees!
+                </p>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-agri-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Option A: Netlify Drop (Fastest — 30 Seconds)</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Save this code as <code class="bg-slate-200 px-1 rounded">index.html</code>, visit <strong>app.netlify.com/drop</strong>, and drag-and-drop your file. You instantly get a free HTTPS shareable link!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-agri-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Option B: GitHub Pages (Free Forever)</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Create a free GitHub repository, upload <code class="bg-slate-200 px-1 rounded">index.html</code>, and enable <strong>Settings → Pages</strong> to get <code class="bg-slate-200 px-1 rounded">yourname.github.io/mangoess</code>.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-agri-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Option C: Vercel Static Deploy</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">Deploy directly via Vercel's free Hobby tier with global CDN edge caching for instant loading even on 3G rural connections.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-mango-50 border border-mango-200 text-xs text-mango-900">
+                    <strong>Pro Tip:</strong> Once live, use the <strong>"Share Store"</strong> button in the header to send your live link directly into farmer WhatsApp groups!
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeHostModal()" class="px-5 py-2.5 rounded-xl bg-agri-700 hover:bg-agri-800 text-white font-bold text-sm transition-colors">
+                    Got It!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC (VANILLA JS)             -->
+    <!-- ========================================== -->
+    <script>
+        // 1. PRODUCT CATALOG DATA (9 Realistic Agriculture Products)
+        const PRODUCTS = [
+            {
+                id: 'mng-tomato-seeds',
+                name: 'Hybrid Heirloom Tomato Seeds',
+                category: 'Seeds & Saplings',
+                unit: '50g Pack (~12,000 Seeds)',
+                price: 149,
+                mrp: 199,
+                rating: 4.9,
+                reviews: 214,
+                badge: '92% Germination',
+                bgGrad: 'from-red-50 to-amber-50',
+                description: 'High-yielding, disease-resistant indeterminate heirloom tomato seeds bred for Indian tropical and subtropical climates.',
+                usage: 'Sow 0.5 cm deep in cocopeat seedling trays. Transplant after 22–25 days with 60x45 cm spacing. First harvest begins in 60–65 days.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <rect x="28" y="20" width="64" height="82" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                        <rect x="28" y="20" width="64" height="20" rx="8" fill="#166E38"/>
+                        <circle cx="60" cy="68" r="18" fill="#EF4444"/>
+                        <path d="M60 50C56 45 50 47 50 47C53 50 57 51 60 50Z" fill="#15803D"/>
+                        <path d="M60 50C64 45 70 47 70 47C67 50 63 51 60 50Z" fill="#15803D"/>
+                        <circle cx="54" cy="63" r="3" fill="#FCA5A5"/>
+                      </svg>`
+            },
+            {
+                id: 'mng-vermicompost',
+                name: 'Organic Vermicompost 5kg',
+                category: 'Fertilizers & Soil',
+                unit: '5 kg Moisture-Lock Bag',
+                price: 229,
+                mrp: 299,
+                rating: 4.8,
+                reviews: 342,
+                badge: '100% Pure Earthworm',
+                bgGrad: 'from-emerald-50 to-stone-100',
+                description: 'Nutrient-rich, odorless organic worm castings packed with beneficial soil microbes, NPK, and micronutrients to revive depleted farm soil.',
+                usage: 'Apply 200–300g per plant around the root zone every 20 days, or 1–1.5 tons per acre during land preparation.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <path d="M32 34H88L94 98C94 102 90 105 86 105H34C30 105 26 102 26 98L32 34Z" fill="#78350F"/>
+                        <path d="M30 34L36 22H84L90 34H30Z" fill="#92400E"/>
+                        <circle cx="60" cy="68" r="18" fill="#166E38"/>
+                        <path d="M60 77V58M60 66C60 60 68 58 68 58M60 69C60 63 52 61 52 61" stroke="#A7F3D0" stroke-width="2.5" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'mng-neem-oil',
+                name: 'Neem Oil Bio-Pesticide (1500 PPM)',
+                category: 'Fertilizers & Soil',
+                unit: '1 Litre Concentrate',
+                price: 349,
+                mrp: 450,
+                rating: 4.9,
+                reviews: 189,
+                badge: 'Cold-Pressed Organic',
+                bgGrad: 'from-lime-50 to-emerald-50',
+                description: 'Cold-pressed Azadirachtin-rich neem oil foliar spray that naturally controls aphids, whiteflies, mealybugs, and caterpillars without harming pollinators.',
+                usage: 'Mix 3–5 ml per litre of water. Spray thoroughly on upper and lower leaf surfaces during early morning or late evening.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <rect x="40" y="38" width="40" height="64" rx="10" fill="#15803D"/>
+                        <rect x="48" y="24" width="24" height="14" rx="3" fill="#FBBF24"/>
+                        <rect x="44" y="54" width="32" height="32" rx="6" fill="#FEF3C7"/>
+                        <path d="M60 78C60 78 52 70 52 64C52 59.5 55.5 56 60 56C64.5 56 68 59.5 68 64C68 70 60 78 60 78Z" fill="#16A34A"/>
+                      </svg>`
+            },
+            {
+                id: 'mng-pruner',
+                name: 'Heavy-Duty Garden & Farm Pruner',
+                category: 'Tools & Equipment',
+                unit: 'SK5 Carbon Steel Blade',
+                price: 399,
+                mrp: 549,
+                rating: 4.7,
+                reviews: 128,
+                badge: 'Rust-Proof Alloy',
+                bgGrad: 'from-amber-50 to-orange-50',
+                description: 'Ergonomic bypass pruning shears crafted with Japanese SK5 high-carbon steel blades for clean, effortless cuts on fruit trees, vines, and shrubs.',
+                usage: 'Unlock safety latch before use. Cuts branches up to 22mm thick cleanly. Wipe blade with dry cloth and oil lightly after farm use.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <path d="M56 54L44 24C44 24 58 26 62 46L56 54Z" fill="#94A3B8"/>
+                        <path d="M64 54L76 24C76 24 62 26 58 46L64 54Z" fill="#CBD5E1"/>
+                        <circle cx="60" cy="54" r="5" fill="#334155"/>
+                        <path d="M56 58L38 96" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M64 58L82 96" stroke="#166E38" stroke-width="8" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'mng-drip-kit',
+                name: 'Drip Irrigation Starter Kit (50 Plants)',
+                category: 'Irrigation',
+                unit: '25m Mainline + 50 Drippers',
+                price: 799,
+                mrp: 1099,
+                rating: 4.8,
+                reviews: 176,
+                badge: 'Saves 65% Water',
+                bgGrad: 'from-sky-50 to-cyan-50',
+                description: 'Complete DIY micro-irrigation kit with UV-stabilized 16mm lateral pipe, adjustable pressure-compensating drippers, stakes, and tap connector.',
+                usage: 'Connect main pipe to overhead tank or garden tap, lay along crop rows, punch holes near plant stems, and insert adjustable drippers.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <circle cx="60" cy="60" r="30" stroke="#1E293B" stroke-width="8"/>
+                        <circle cx="60" cy="60" r="20" stroke="#334155" stroke-width="5"/>
+                        <path d="M60 22C60 22 50 35 50 41C50 46.5 54.5 51 60 51C65.5 51 70 46.5 70 41C70 35 60 22 60 22Z" fill="#0284C7"/>
+                        <circle cx="57" cy="39" r="2.5" fill="#BAE6FD"/>
+                      </svg>`
+            },
+            {
+                id: 'mng-humic-acid',
+                name: 'Humic Acid Growth Booster (98%)',
+                category: 'Fertilizers & Soil',
+                unit: '500g Water-Soluble Flakes',
+                price: 279,
+                mrp: 360,
+                rating: 4.8,
+                reviews: 154,
+                badge: 'Rapid Root Stimulator',
+                bgGrad: 'from-purple-50 to-amber-50',
+                description: 'Concentrated potassium humate shiny flakes that dramatically accelerate white root development, nutrient uptake, and drought resistance.',
+                usage: 'Dissolve 2g per litre of water for foliar spray or drip fertigation. Use during vegetative growth and pre-flowering stages.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <rect x="34" y="28" width="52" height="68" rx="12" fill="#1E1B4B"/>
+                        <rect x="42" y="20" width="36" height="10" rx="4" fill="#F59E0B"/>
+                        <path d="M60 44L66 58L80 60L70 70L72 84L60 77L48 84L50 70L40 60L54 58L60 44Z" fill="#FBBF24"/>
+                      </svg>`
+            },
+            {
+                id: 'mng-cocopeat',
+                name: 'Coco Peat Growing Block (5kg)',
+                category: 'Seeds & Saplings',
+                unit: 'Expands to 75 Litres',
+                price: 249,
+                mrp: 320,
+                rating: 4.9,
+                reviews: 289,
+                badge: 'Low EC Washed',
+                bgGrad: 'from-amber-100/70 to-stone-100',
+                description: 'Triple-washed, low-EC compressed coconut coir pith block offering superior aeration and water retention for seed germination and grow bags.',
+                usage: 'Place brick in a large tub and add 20–25 litres of water. Wait 15 minutes until it expands into 75L of fluffy potting medium.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <path d="M26 54L60 38L94 54L60 70L26 54Z" fill="#B45309"/>
+                        <path d="M26 54L60 70V92L26 76V54Z" fill="#92400E"/>
+                        <path d="M94 54L60 70V92L94 76V54Z" fill="#78350F"/>
+                        <path d="M60 46V30M60 36C60 31 68 29 68 29M60 39C60 34 52 32 52 32" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'mng-seed-planter',
+                name: 'Manual Push Seed Planter',
+                category: 'Tools & Equipment',
+                unit: 'Precision Single-Row Seeder',
+                price: 1149,
+                mrp: 1499,
+                rating: 4.7,
+                reviews: 94,
+                badge: '3x Faster Sowing',
+                bgGrad: 'from-emerald-50 to-amber-50',
+                description: 'Lightweight, back-saving manual seed dibber and row planter with interchangeable seed rollers for maize, pulses, groundnut, and vegetables.',
+                usage: 'Fill seed hopper, select matching seed roller plate, and push smoothly along prepared soil beds for uniform depth and spacing.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <circle cx="52" cy="82" r="18" stroke="#166E38" stroke-width="6"/>
+                        <circle cx="52" cy="82" r="5" fill="#F59E0B"/>
+                        <path d="M52 82L84 28" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M76 28H92" stroke="#EA580C" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M44 52H68L64 70H48L44 52Z" fill="#FBBF24"/>
+                      </svg>`
+            },
+            {
+                id: 'mng-marigold-seeds',
+                name: 'African Marigold Trap-Crop Seeds',
+                category: 'Seeds & Saplings',
+                unit: '100g Farmer Pack',
+                price: 179,
+                mrp: 240,
+                rating: 4.8,
+                reviews: 112,
+                badge: 'Natural Pest Repellent',
+                bgGrad: 'from-orange-50 to-yellow-50',
+                description: 'Vibrant orange marigold seeds ideal for commercial flower cultivation and border trap-cropping to protect vegetable fields from nematodes.',
+                usage: 'Sow along field borders or in raised beds. Flowers bloom within 45–50 days and suppress root-knot nematodes naturally.',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <path d="M60 98V62" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="60" cy="48" r="22" fill="#F59E0B"/>
+                        <circle cx="60" cy="48" r="14" fill="#EA580C"/>
+                        <circle cx="60" cy="48" r="6" fill="#FEF08A"/>
+                      </svg>`
+            }
+        ];
+
+        // 2. APPLICATION STATE
+        let state = {
+            category: 'All',
+            searchQuery: '',
+            sortBy: 'featured',
+            cart: [], // { id, qty }
+            promoCode: null, // 'MANGO10'
+            lastOrder: null,
+            activeShareUrl: window.location.href,
+            activeShareTitle: 'Mangoess — Farm-Fresh & Sustainable Agriculture Supplies'
+        };
+
+        const FREE_SHIPPING_THRESHOLD = 999;
+        const STANDARD_SHIPPING_FEE = 79;
+
+        // 3. INITIALIZATION
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCartFromStorage();
+            checkUrlDeepLink();
+            renderProducts();
+            updateCartUI();
+        });
+
+        // Check if shared URL has a ?product=id parameter
+        function checkUrlDeepLink() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const sharedProductId = params.get('product');
+                if (sharedProductId) {
+                    const found = PRODUCTS.find(p => p.id === sharedProductId);
+                    if (found) {
+                        setTimeout(() => openProductModal(found.id), 300);
+                    }
+                }
+            } catch (e) {
+                console.warn('URL parameter check skipped:', e);
+            }
+        }
+
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem('mangoess_cart_v1');
+                if (saved) {
+                    state.cart = JSON.parse(saved);
+                }
+            } catch (e) {
+                state.cart = [];
+            }
+        }
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem('mangoess_cart_v1', JSON.stringify(state.cart));
+            } catch (e) {
+                // Ignore storage errors in restricted environments
+            }
+        }
+
+        // 4. FILTERING, SEARCHING & SORTING
+        function setCategory(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-pill active shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-agri-700 text-white shadow-sm';
+                } else {
+                    btn.className = 'cat-pill shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-slate-100 text-slate-600 hover:bg-agri-50 hover:text-agri-800';
+                }
+            });
+            document.getElementById('catalog-heading').textContent = cat === 'All' ? 'All Agriculture Products' : cat;
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val.trim().toLowerCase();
+            // Sync desktop and mobile search inputs
+            const dInput = document.getElementById('desktop-search');
+            const mInput = document.getElementById('mobile-search');
+            if (dInput && dInput.value !== val) dInput.value = val;
+            if (mInput && mInput.value !== val) mInput.value = val;
+
+            document.getElementById('clear-search-desktop').classList.toggle('hidden', !val);
+            document.getElementById('clear-search-mobile').classList.toggle('hidden', !val);
+            renderProducts();
+        }
+
+        function clearSearch() {
+            handleSearch('');
+        }
+
+        function handleSort(sortVal) {
+            state.sortBy = sortVal;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            clearSearch();
+            setCategory('All');
+            document.getElementById('sort-select').value = 'featured';
+            state.sortBy = 'featured';
+            renderProducts();
+        }
+
+        // 5. RENDER PRODUCT GRID
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('product-count-label');
+
+            let filtered = PRODUCTS.filter(p => {
+                const matchCat = state.category === 'All' || p.category === state.category;
+                const matchSearch = !state.searchQuery ||
+                    p.name.toLowerCase().includes(state.searchQuery) ||
+                    p.category.toLowerCase().includes(state.searchQuery) ||
+                    p.description.toLowerCase().includes(state.searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (state.sortBy === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sortBy === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (state.sortBy === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            countLabel.textContent = `Showing ${filtered.length} quality-tested agricultural ${filtered.length === 1 ? 'supply' : 'supplies'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const discountPct = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+                return `
+                <article class="group bg-white rounded-3xl border border-slate-200/90 hover:border-agri-300 shadow-xs hover:shadow-xl hover:shadow-agri-900/5 transition-all duration-300 flex flex-col overflow-hidden">
+                    <!-- Product Art Header -->
+                    <div onclick="openProductModal('${product.id}')" class="cursor-pointer relative bg-gradient-to-br ${product.bgGrad} p-6 flex items-center justify-center h-48 overflow-hidden">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-agri-800 font-bold text-[11px] shadow-xs">
+                            ${product.badge}
+                        </span>
+                        <button onclick="event.stopPropagation(); openShareModal('${product.id}')" title="Share Product" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-600 hover:text-mango-600 flex items-center justify-center shadow-xs transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                        </button>
+                        <div class="group-hover:scale-105 transition-transform duration-300">
+                            ${product.svg}
+                        </div>
+                    </div>
+
+                    <!-- Product Body -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                            <span class="font-semibold text-agri-600">${product.category}</span>
+                            <div class="flex items-center gap-1 text-amber-500 font-bold">
+                                <span>★</span>
+                                <span class="text-slate-800">${product.rating}</span>
+                                <span class="text-slate-400 font-normal">(${product.reviews})</span>
+                            </div>
+                        </div>
+
+                        <h3 onclick="openProductModal('${product.id}')" class="cursor-pointer font-display font-bold text-base text-slate-900 group-hover:text-agri-700 transition-colors line-clamp-2">
+                            ${product.name}
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">${product.unit}</p>
+
+                        <div class="mt-auto pt-4">
+                            <!-- Price Row -->
+                            <div class="flex items-baseline gap-2 mb-3.5">
+                                <span class="font-display font-extrabold text-xl text-slate-900">₹${product.price}</span>
+                                <span class="text-xs text-slate-400 line-through">₹${product.mrp}</span>
+                                <span class="text-xs font-bold text-agri-600 bg-agri-50 px-1.5 py-0.5 rounded">${discountPct}% OFF</span>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart('${product.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-agri-700 hover:bg-agri-800 text-white font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                                    <span>Add to Cart</span>
+                                </button>
+                                <button onclick="openProductModal('${product.id}')" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-colors" title="Quick View & Usage">
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // 6. QUICK VIEW / PRODUCT DETAILS MODAL
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const discountPct = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('product-modal-content');
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    <div class="md:col-span-5 bg-gradient-to-br ${product.bgGrad} p-8 flex flex-col items-center justify-center relative rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
+                        <span class="px-3 py-1 rounded-full bg-white text-agri-800 font-bold text-xs shadow-xs mb-4">${product.badge}</span>
+                        <div class="scale-125 my-4">${product.svg}</div>
+                        <span class="text-xs font-semibold text-slate-600 mt-4 text-center">${product.unit}</span>
+                    </div>
+                    <div class="md:col-span-7 p-6 sm:p-8 flex flex-col">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-agri-600">${product.category}</span>
+                                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">${product.name}</h3>
+                            </div>
+                            <button onclick="closeProductModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2 mt-2 text-xs">
+                            <span class="text-amber-500 font-bold">★ ${product.rating}</span>
+                            <span class="text-slate-400">(${product.reviews} verified farmer reviews)</span>
+                        </div>
+
+                        <div class="flex items-baseline gap-2.5 mt-4 pb-4 border-b border-slate-100">
+                            <span class="font-display font-extrabold text-2xl text-slate-900">₹${product.price}</span>
+                            <span class="text-sm text-slate-400 line-through">₹${product.mrp}</span>
+                            <span class="text-xs font-bold text-agri-700 bg-agri-100 px-2 py-0.5 rounded-full">${discountPct}% OFF</span>
+                        </div>
+
+                        <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-600">
+                            <p class="leading-relaxed">${product.description}</p>
+                            <div class="p-3.5 rounded-2xl bg-agri-50/80 border border-agri-100">
+                                <h4 class="font-bold text-agri-900 text-xs uppercase tracking-wider mb-1">🌱 Farming & Application Guide</h4>
+                                <p class="text-xs text-agri-800 leading-relaxed">${product.usage}</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
+                            <button onclick="addToCart('${product.id}'); closeProductModal();" class="flex-1 py-3 px-5 rounded-xl bg-agri-700 hover:bg-agri-800 text-white font-bold text-sm shadow-md transition-all">
+                                + Add to Cart (₹${product.price})
+                            </button>
+                            <button onclick="openShareModal('${product.id}')" class="py-3 px-4 rounded-xl bg-mango-100 hover:bg-mango-200 text-mango-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                                <span>Share Product</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. SHOPPING CART LOGIC
+        function addToCart(productId, qtyToAdd = 1) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += qtyToAdd;
+            } else {
+                state.cart.push({ id: productId, qty: qtyToAdd });
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            showToast(`Added "${product.name}" to your cart!`);
+        }
+
+        function quickAddBundle() {
+            addToCart('mng-tomato-seeds', 1);
+            addToCart('mng-vermicompost', 1);
+            addToCart('mng-neem-oil', 1);
+            toggleCart(true);
+        }
+
+        function updateItemQty(productId, delta) {
+            const idx = state.cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input');
+            const status = document.getElementById('promo-status');
+            const code = input.value.trim().toUpperCase();
+
+            if (!code) return;
+
+            if (code === 'MANGO10') {
+                state.promoCode = 'MANGO10';
+                status.textContent = '✓ Promo code MANGO10 applied! You saved 10%.';
+                status.className = 'text-xs mt-1.5 text-agri-600 font-semibold block';
+                showToast('10% discount applied with MANGO10!');
+            } else {
+                state.promoCode = null;
+                status.textContent = 'Invalid promo code. Try MANGO10 for 10% off.';
+                status.className = 'text-xs mt-1.5 text-red-600 font-medium block';
+            }
+            updateCartUI();
+        }
+
+        function calculateCartTotals() {
+            let subtotal = 0;
+            let totalItems = 0;
+
+            state.cart.forEach(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                if (product) {
+                    subtotal += product.price * item.qty;
+                    totalItems += item.qty;
+                }
+            });
+
+            const discount = state.promoCode === 'MANGO10' ? Math.round(subtotal * 0.10) : 0;
+            const discountedSubtotal = subtotal - discount;
+            const shipping = subtotal === 0 ? 0 : (discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE);
+            const total = discountedSubtotal + shipping;
+
+            return { subtotal, discount, discountedSubtotal, shipping, total, totalItems };
+        }
+
+        function updateCartUI() {
+            const { subtotal, discount, discountedSubtotal, shipping, total, totalItems } = calculateCartTotals();
+
+            // Update Badges
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('drawer-cart-count').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+
+            // Free Shipping Progress Bar
+            const shippingMsg = document.getElementById('free-shipping-msg');
+            const shippingBar = document.getElementById('free-shipping-bar');
+            if (discountedSubtotal >= FREE_SHIPPING_THRESHOLD) {
+                shippingMsg.innerHTML = '🎉 Congratulations! You unlocked <span class="text-agri-700 font-extrabold">FREE Pan-India Delivery</span>!';
+                shippingBar.style.width = '100%';
+            } else {
+                const remaining = FREE_SHIPPING_THRESHOLD - discountedSubtotal;
+                const pct = Math.min(100, Math.round((discountedSubtotal / FREE_SHIPPING_THRESHOLD) * 100));
+                shippingMsg.textContent = `Add ₹${remaining} more for FREE Pan-India Delivery!`;
+                shippingBar.style.width = `${pct}%`;
+            }
+
+            // Render Cart Items
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (state.cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-14">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-agri-50 text-agri-600 flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-slate-900">Your farm cart is empty</h3>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Explore our organic seeds, vermicompost, and drip irrigation kits to start growing.</p>
+                        <button onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-xl bg-agri-700 hover:bg-agri-800 text-white font-semibold text-xs transition-colors">
+                            Browse Agri Supplies
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = state.cart.map(item => {
+                const p = PRODUCTS.find(prod => prod.id === item.id);
+                if (!p) return '';
+                return `
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${p.bgGrad} flex items-center justify-center shrink-0 p-1.5">
+                        <div class="scale-50">${p.svg}</div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-display font-bold text-xs sm:text-sm text-slate-900 truncate">${p.name}</h4>
+                        <p class="text-[11px] text-slate-500">${p.unit}</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-sm text-agri-700">₹${p.price * item.qty}</span>
+                            <div class="flex items-center gap-1.5 bg-slate-100 rounded-lg p-0.5">
+                                <button onclick="updateItemQty('${p.id}', -1)" class="w-6 h-6 rounded-md bg-white hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shadow-2xs">-</button>
+                                <span class="w-6 text-center text-xs font-bold text-slate-800">${item.qty}</span>
+                                <button onclick="updateItemQty('${p.id}', 1)" class="w-6 h-6 rounded-md bg-white hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shadow-2xs">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart('${p.id}')" class="p-1.5 text-slate-400 hover:text-red-500 transition-colors" title="Remove item">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                </div>
+                `;
+            }).join('');
+
+            // Update Totals Display
+            document.getElementById('cart-subtotal').textContent = `₹${subtotal}`;
+            const discountRow = document.getElementById('discount-row');
+            if (discount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `-₹${discount}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : `₹${shipping}`;
+            document.getElementById('cart-shipping').className = shipping === 0 ? 'font-bold text-agri-600' : 'font-semibold text-slate-900';
+            document.getElementById('cart-total').textContent = `₹${total}`;
+        }
+
+        function toggleCart(open) {
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 8. CHECKOUT & ORDER RECEIPT FLOW
+        function openCheckoutModal() {
+            const { total, totalItems } = calculateCartTotals();
+            if (totalItems === 0) return;
+
+            toggleCart(false);
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('order-receipt-view').classList.add('hidden');
+            document.getElementById('checkout-item-summary').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} in order`;
+            document.getElementById('checkout-final-amount').textContent = `₹${total}`;
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const pin = document.getElementById('cust-pin').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+            const { subtotal, discount, shipping, total, totalItems } = calculateCartTotals();
+
+            const orderId = 'MNG-' + Math.floor(100000 + Math.random() * 900000);
+            const itemsSummary = state.cart.map(item => {
+                const p = PRODUCTS.find(prod => prod.id === item.id);
+                return `${p.name} (x${item.qty}) - ₹${p.price * item.qty}`;
+            });
+
+            state.lastOrder = {
+                orderId,
+                name,
+                phone,
+                pin,
+                address,
+                paymentMethod,
+                itemsSummary,
+                total,
+                totalItems,
+                date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+            };
+
+            // Populate Receipt UI
+            document.getElementById('receipt-order-id').textContent = `ORDER #${orderId}`;
+            document.getElementById('receipt-details').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">Customer:</span><span class="font-bold text-slate-900">${name}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Phone:</span><span class="font-semibold text-slate-800">${phone}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Delivery PIN:</span><span class="font-semibold text-slate-800">${pin}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Payment:</span><span class="font-semibold text-agri-700">${paymentMethod}</span></div>
+                <div class="border-t border-slate-200 pt-2 mt-2">
+                    <span class="text-slate-500 block mb-1">Items Ordered:</span>
+                    <ul class="list-disc pl-4 space-y-0.5 text-slate-700 text-xs">
+                        ${itemsSummary.map(line => `<li>${line}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="flex justify-between font-display font-extrabold text-base text-slate-900 border-t border-slate-200 pt-2 mt-2">
+                    <span>Total Paid / Payable:</span>
+                    <span class="text-agri-700">₹${total}</span>
+                </div>
+            `;
+
+            // Switch Modal View & Clear Cart
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('order-receipt-view').classList.remove('hidden');
+
+            state.cart = [];
+            state.promoCode = null;
+            saveCartToStorage();
+            updateCartUI();
+            showToast(`Order #${orderId} placed successfully!`);
+        }
+
+        function sendOrderToWhatsApp() {
+            if (!state.lastOrder) return;
+            const o = state.lastOrder;
+            const msg = `🌱 *New Mangoess Agri Order* (${o.orderId})\n` +
+                        `Name: ${o.name}\n` +
+                        `Phone: ${o.phone}\n` +
+                        `Address: ${o.address} - ${o.pin}\n` +
+                        `Payment: ${o.paymentMethod}\n` +
+                        `Items:\n- ${o.itemsSummary.join('\n- ')}\n` +
+                        `*Total: ₹${o.total}*`;
+            const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // 9. SHARE STORE & PRODUCTS FEATURES
+        function getCleanBaseUrl() {
+            return window.location.href.split('?')[0].split('#')[0];
+        }
+
+        function buildCatalogWhatsAppText(product = null) {
+            const baseUrl = getCleanBaseUrl();
+            if (product) {
+                const productUrl = `${baseUrl}?product=${encodeURIComponent(product.id)}`;
+                return `🌱 *${product.name}* (${product.unit}) — Only *₹${product.price}* on Mangoess!\n` +
+                       `${product.description}\n` +
+                       `👉 Order directly here: ${productUrl}`;
+            }
+
+            const topItems = PRODUCTS.slice(0, 5).map(p => `• ${p.name} - ₹${p.price}`).join('\n');
+            return `🌾 *Mangoess — Farm-Fresh & Sustainable Agriculture Supplies*\n` +
+                   `Order certified seeds, organic vermicompost, neem oil & drip irrigation kits online:\n\n` +
+                   `${topItems}\n\n` +
+                   `🎁 Use code *MANGO10* for 10% OFF! Free delivery above ₹999.\n` +
+                   `👉 Shop Online: ${baseUrl}`;
+        }
+
+        function openShareModal(productId = null) {
+            const baseUrl = getCleanBaseUrl();
+            const product = productId ? PRODUCTS.find(p => p.id === productId) : null;
+
+            const shareUrl = product ? `${baseUrl}?product=${encodeURIComponent(product.id)}` : baseUrl;
+            const shareTitle = product ? `Share "${product.name}"` : 'Share Mangoess Store';
+            const shareDesc = product
+                ? `Send a direct link to ${product.name} (₹${product.price}) to any farmer or gardener.`
+                : 'Share this direct link with fellow farmers, FPO groups, or garden enthusiasts so they can order online.';
+
+            state.activeShareUrl = shareUrl;
+            state.activeShareTitle = product ? `${product.name} | Mangoess Agri Store` : 'Mangoess — Farm-Fresh & Sustainable Agriculture Supplies';
+
+            document.getElementById('share-modal-title').textContent = shareTitle;
+            document.getElementById('share-modal-desc').textContent = shareDesc;
+            document.getElementById('share-url-input').value = shareUrl;
+            document.getElementById('whatsapp-catalog-preview').value = buildCatalogWhatsAppText(product);
+
+            const modal = document.getElementById('share-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyTextToClipboard(text, successMessage) {
+            // Reliable fallback using execCommand for iframe compatibility
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast('Press Ctrl+C / Cmd+C to copy the link.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyStoreLink() {
+            copyTextToClipboard(getCleanBaseUrl(), 'Store link copied to clipboard!');
+        }
+
+        function copyFromModalInput() {
+            const val = document.getElementById('share-url-input').value;
+            copyTextToClipboard(val, 'Shareable link copied!');
+        }
+
+        function copyWhatsAppCatalogText() {
+            const val = document.getElementById('whatsapp-catalog-preview').value;
+            copyTextToClipboard(val, 'WhatsApp catalog message copied!');
+        }
+
+        function shareWhatsAppCatalog() {
+            const text = buildCatalogWhatsAppText(null);
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function shareSocial(platform) {
+            const url = encodeURIComponent(state.activeShareUrl);
+            const title = encodeURIComponent(state.activeShareTitle);
+            const waText = encodeURIComponent(document.getElementById('whatsapp-catalog-preview').value);
+
+            let target = '';
+            if (platform === 'whatsapp') {
+                target = `https://wa.me/?text=${waText}`;
+            } else if (platform === 'x') {
+                target = `https://twitter.com/intent/tweet?text=${title}&url=${url}`;
+            } else if (platform === 'facebook') {
+                target = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+            }
+            if (target) {
+                window.open(target, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        // 10. HOST FOR ₹0 MODAL
+        function openHostModal() {
+            const modal = document.getElementById('host-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHostModal() {
+            const modal = document.getElementById('host-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 11. NON-INTRUSIVE TOAST NOTIFICATION
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'animate-toast pointer-events-auto flex items-center gap-2.5 bg-agri-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-agri-700 text-xs sm:text-sm font-medium max-w-xs sm:max-w-sm';
+            toast.innerHTML = `
+                <span class="w-5 h-5 rounded-full bg-agri-600 text-mango-300 flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.2s ease';
+                setTimeout(() => toast.remove(), 220);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
